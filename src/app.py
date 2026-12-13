@@ -43,7 +43,7 @@ def create_app(db_path: str | None = None) -> Flask:
     def db():
         return get_connection(app.config["DATABASE_PATH"])
 
-    # ---------- FRONTEND STATIC ROUTES (Stretch Deliverable) ----------
+    # ---------- FRONTEND STATIC ROUTES ----------
     @app.get("/")
     def index_page():
         return send_from_directory(PUBLIC_DIR, "index.html")
@@ -60,7 +60,7 @@ def create_app(db_path: str | None = None) -> Flask:
     def health():
         return jsonify({
             "status": "ok",
-            "service": "Rooted & Radiant Appointment Booking API",
+            "service": "Hair by Ncesh Appointment Booking API",
             "version": "1.0.0",
         }), 200
 
@@ -68,16 +68,16 @@ def create_app(db_path: str | None = None) -> Flask:
     @app.get("/api/config")
     def public_config():
         return jsonify({
-            "businessName": "Rooted & Radiant",
-            "businessCity": "Pretoria",
-            "stylistEmail": os.environ.get("STYLIST_EMAIL", "studio@rootedandradiant.co.za"),
+            "businessName": "Hair by Ncesh",
+            "businessCity": "Johannesburg",
+            "stylistEmail": os.environ.get("STYLIST_EMAIL", "bookings@hairbyncesh.co.za"),
             "googleMapsApiKey": os.environ.get("GOOGLE_MAPS_API_KEY", ""),
             "payfastMode": os.environ.get("PAYFAST_MODE", "sandbox"),
             "payfastMerchantId": os.environ.get("PAYFAST_MERCHANT_ID", "10000100"),
             "payfastMerchantKey": os.environ.get("PAYFAST_MERCHANT_KEY", "46f0cd694581a"),
-            "payfastReturnUrl": os.environ.get("PAYFAST_RETURN_URL", "https://rootedandradiant.co.za/thank-you.html"),
-            "payfastCancelUrl": os.environ.get("PAYFAST_CANCEL_URL", "https://rootedandradiant.co.za/book.html"),
-            "payfastNotifyUrl": os.environ.get("PAYFAST_NOTIFY_URL", "https://rootedandradiant.co.za/payfast-notify"),
+            "payfastReturnUrl": os.environ.get("PAYFAST_RETURN_URL", "https://hairbyncesh.co.za/thank-you.html"),
+            "payfastCancelUrl": os.environ.get("PAYFAST_CANCEL_URL", "https://hairbyncesh.co.za/book.html"),
+            "payfastNotifyUrl": os.environ.get("PAYFAST_NOTIFY_URL", "https://hairbyncesh.co.za/payfast-notify"),
         }), 200
 
     # ---------- ENDPOINT 3: LIST SERVICES ----------
@@ -114,7 +114,7 @@ def create_app(db_path: str | None = None) -> Flask:
                 "service_id": service_id or None,
                 "available_slots": [],
                 "booked_slots": [],
-                "message": "This experience is reserved for weekends only (Saturday or Sunday).",
+                "message": "No slots available for this hairstyle on the selected day.",
             }), 200
 
         with db() as conn:
@@ -164,13 +164,18 @@ def create_app(db_path: str | None = None) -> Flask:
 
         allowed_slots = _allowed_slots_for(booking_dt.date(), service)
         if not allowed_slots:
-            return jsonify({"error": "This experience is reserved for weekends only (Saturday or Sunday)."}), 400
+            return jsonify({"error": "This hairstyle is not available on the selected day."}), 400
         if time_str not in allowed_slots:
             return jsonify({"error": f"Time slot '{time_str}' is not available on {date_str}."}), 400
 
-        fullness = payload.get("fullness")
         length = payload.get("length")
-        total_amount, deposit_amount = compute_pricing(service, fullness, length)
+        hairpiece = payload.get("hairpiece", "Ncesh's own hairpiece").strip()
+        total_amount, deposit_amount = compute_pricing(
+            service,
+            size_label=None,
+            length_label=length,
+            hairpiece=hairpiece,
+        )
 
         with db() as conn:
             conflict = conn.execute(
@@ -182,7 +187,7 @@ def create_app(db_path: str | None = None) -> Flask:
                     "error": f"Double-booking rejected: {date_str} at {time_str} is already reserved."
                 }), 409
 
-            reference = f"RR-{uuid.uuid4().hex[:8].upper()}"
+            reference = f"HBN-{uuid.uuid4().hex[:8].upper()}"
             created_at = datetime.now().isoformat(timespec="seconds")
             cursor = conn.execute(
                 """
@@ -197,12 +202,12 @@ def create_app(db_path: str | None = None) -> Flask:
                     reference,
                     service["id"],
                     service["name"],
-                    fullness,
+                    None,
                     length,
                     date_str,
                     time_str,
                     payload["location"].strip(),
-                    payload.get("hairpiece", "Londie London (standard)").strip(),
+                    hairpiece,
                     payload.get("notes", "").strip(),
                     payload["client_name"].strip(),
                     payload["client_phone"].strip(),
@@ -269,7 +274,7 @@ def create_app(db_path: str | None = None) -> Flask:
             service = get_service_by_id(existing["service_id"])
             allowed_slots = _allowed_slots_for(new_dt.date(), service)
             if not allowed_slots or new_time not in allowed_slots:
-                return jsonify({"error": f"Slot {new_time} on {new_date} is invalid for this experience."}), 400
+                return jsonify({"error": f"Slot {new_time} on {new_date} is invalid for this hairstyle."}), 400
 
             conflict = conn.execute(
                 "SELECT id FROM bookings WHERE booking_date = ? AND booking_time = ? AND status = 'confirmed' AND id != ?",
@@ -311,3 +316,4 @@ app = create_app()
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=os.environ.get("FLASK_ENV") == "development")
+    

@@ -1,63 +1,120 @@
 /* ============================================================
-   ROOTED & RADIANT — Site Behaviour & REST API Integration
+   HAIR BY NCESH — Site Behaviour & REST API Integration
    ============================================================ */
 
 const FALLBACK_SERVICES = [
   {
-    id: "knotless", name: "The Signature Knotless Braid Experience", category: "braids", weekday: false, consult_only: false,
-    blurb: "Sleek, lightweight knotless braids, refined to the fullness and length you prefer — a polished finish without a knot in sight.",
-    base_price: 950, deposit_rate: 0.3,
-    size_options: [{ label: "Fine", add: 300 }, { label: "Classic", add: 150 }, { label: "Full", add: 0 }],
-    length_options: [{ label: "Shoulder", add: 0 }, { label: "Bra-strap", add: 150 }, { label: "Mid-back", add: 300 }, { label: "Waist & beyond", add: 450 }]
+    id: "knotless",
+    name: "Knotless Braids",
+    category: "braids",
+    weekday: false,
+    consult_only: false,
+    hairpiece_rule: "knotless",
+    blurb: "Neat, lightweight knotless braids. Studio hairpiece included — or bring your own hairpiece for R550 (bra length) / R650 (bum length).",
+    base_price: 750,
+    deposit_rate: 0.3,
+    length_options: [
+      { label: "Bra length", add: 0, own_price: 550 },
+      { label: "Bum length", add: 100, own_price: 650 }
+    ]
   },
   {
-    id: "box-braids", name: "The Box Braid Retreat", category: "braids", weekday: false, consult_only: false,
-    blurb: "Timeless, versatile box braids, tailored to your preferred fullness and length for an effortlessly polished result.",
-    base_price: 900, deposit_rate: 0.3,
-    size_options: [{ label: "Fine", add: 300 }, { label: "Classic", add: 150 }, { label: "Full", add: 0 }],
-    length_options: [{ label: "Shoulder", add: 0 }, { label: "Bra-strap", add: 150 }, { label: "Mid-back", add: 300 }, { label: "Waist & beyond", add: 450 }]
+    id: "french-curl",
+    name: "French Curl Braids",
+    category: "braids",
+    weekday: false,
+    consult_only: false,
+    hairpiece_rule: "included_only",
+    blurb: "Soft, bouncy French curl braids finished cleanly from root to tip. Studio hairpiece included.",
+    base_price: 950,
+    deposit_rate: 0.3,
+    length_options: [
+      { label: "Short", add: 0 },
+      { label: "Long", add: 50 }
+    ]
   },
   {
-    id: "faux-locs", name: "The Faux Locs Immersion", category: "braids", weekday: false, consult_only: false,
-    blurb: "Soft, natural-looking faux locs finished from root to tip — a low-maintenance style built for full weeks.",
-    base_price: 1000, deposit_rate: 0.3,
-    size_options: [{ label: "Fine", add: 250 }, { label: "Classic", add: 100 }, { label: "Full", add: 0 }],
-    length_options: [{ label: "Short", add: 0 }, { label: "Medium", add: 150 }, { label: "Long", add: 300 }, { label: "Extra long", add: 450 }]
+    id: "fulani",
+    name: "Fulani Braids",
+    category: "braids",
+    weekday: false,
+    consult_only: false,
+    hairpiece_rule: "cornrow_minus_100",
+    blurb: "Detailed Fulani cornrow and braid styling. Studio hairpiece included (R100 off if you bring your own hairpiece).",
+    base_price: 750,
+    deposit_rate: 0.3,
+    length_options: [
+      { label: "Short", add: 0 },
+      { label: "Long", add: 100 }
+    ]
   },
   {
-    id: "cornrows", name: "The Sculpted Cornrow Experience", category: "braids", weekday: true, consult_only: false,
-    blurb: "Clean, precise cornrows styled to suit you — ready in a fraction of the time, ideal between larger appointments.",
-    base_price: 400, deposit_rate: 0.3,
-    size_options: null,
-    length_options: [{ label: "Short", add: 0 }, { label: "Medium", add: 80 }, { label: "Long", add: 160 }, { label: "Extra long", add: 240 }]
+    id: "bohemian",
+    name: "Bohemian Braids",
+    category: "braids",
+    weekday: false,
+    consult_only: false,
+    hairpiece_rule: "included_only",
+    blurb: "Long boho braids with soft, flowing curls — starting from R850 depending on curl fullness.",
+    base_price: 850,
+    deposit_rate: 0.3,
+    length_options: [
+      { label: "Long (standard curls)", add: 0 },
+      { label: "Long (extra curls)", add: 150 }
+    ]
   },
   {
-    id: "weave", name: "The Luxe Weave Install", category: "weaves", weekday: true, consult_only: false,
-    blurb: "A flawless, natural-looking weave install using premium techniques for a seamless, long-wearing finish.",
-    base_price: 850, deposit_rate: 0.3,
-    size_options: null,
-    length_options: [{ label: "Short", add: 0 }, { label: "Medium", add: 120 }, { label: "Long", add: 240 }, { label: "Extra long", add: 360 }]
+    id: "straight-back",
+    name: "Straight Back / Straight Up",
+    category: "braids",
+    weekday: true,
+    consult_only: false,
+    hairpiece_rule: "cornrow_minus_100",
+    blurb: "Clean, neat cornrows starting from R550 depending on length and size (R100 off if you bring your own hairpiece).",
+    base_price: 550,
+    deposit_rate: 0.3,
+    length_options: [
+      { label: "Short / standard", add: 0 },
+      { label: "Medium", add: 100 },
+      { label: "Long", add: 200 }
+    ]
   },
   {
-    id: "silk-press", name: "The Signature Silk Press", category: "maintenance", weekday: true, consult_only: false,
-    blurb: "A salon-quality silk press with a deep-conditioning treatment beforehand — smooth, healthy hair with lasting movement.",
-    base_price: 450, deposit_rate: 0.3, size_options: null, length_options: null
+    id: "pondo",
+    name: "Pondo",
+    category: "braids",
+    weekday: true,
+    consult_only: false,
+    hairpiece_rule: "none",
+    blurb: "Traditional, sculpted Pondo styling finished cleanly and comfortably.",
+    base_price: 550,
+    deposit_rate: 0.3,
+    length_options: null
   },
   {
-    id: "maintenance", name: "The Healthy Hair Maintenance Experience", category: "maintenance", weekday: true, consult_only: false,
-    blurb: "A restorative wash, deep-condition and trim, designed to keep your natural hair strong and thriving between styles.",
-    base_price: 500, deposit_rate: 0.3, size_options: null, length_options: null
+    id: "installation",
+    name: "Weave Installation",
+    category: "weaves",
+    weekday: true,
+    consult_only: false,
+    hairpiece_rule: "none",
+    blurb: "Neat, secure weave installation with a seamless, natural-looking finish.",
+    base_price: 550,
+    deposit_rate: 0.3,
+    length_options: null
   },
   {
-    id: "executive-refresh", name: "The Executive Refresh", category: "maintenance", weekday: true, consult_only: false,
-    blurb: "A quick, polished wash and style — built for the woman with limited time and somewhere important to be.",
-    base_price: 350, deposit_rate: 0.3, size_options: null, length_options: null
-  },
-  {
-    id: "bridal", name: "The Bridal Home Experience", category: "bridal", weekday: true, consult_only: true,
-    blurb: "A private trial and wedding-day styling experience, held entirely at your home, so the morning stays calm and unhurried. Final pricing is confirmed after a short consultation; the amount below reserves your consultation.",
-    base_price: 500, deposit_rate: 1, size_options: null, length_options: null
-  },
+    id: "relax",
+    name: "Relaxer Treatment",
+    category: "maintenance",
+    weekday: true,
+    consult_only: false,
+    hairpiece_rule: "none",
+    blurb: "Gentle, even hair relaxing and conditioning care in the comfort of your home.",
+    base_price: 350,
+    deposit_rate: 0.3,
+    length_options: null
+  }
 ];
 
 const WEEKEND_SLOTS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
@@ -78,7 +135,7 @@ async function loadServices() {
 /* ---------- 1. NAV ---------- */
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
-if (navToggle) {
+if (navToggle && navLinks) {
   navToggle.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
     navToggle.setAttribute("aria-expanded", String(isOpen));
@@ -103,7 +160,7 @@ const io = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-/* ---------- 3. SERVICES PAGE ---------- */
+/* ---------- 3. HAIRSTYLES PAGE ---------- */
 async function initServicesPage() {
   const servicesGrid = document.getElementById("servicesGrid");
   if (!servicesGrid) return;
@@ -113,22 +170,24 @@ async function initServicesPage() {
     const card = document.createElement("div");
     card.className = "service-card";
     const customNote =
-      s.size_options || s.length_options
-        ? '<div class="service-custom-note">Fullness and length are refined with you when you reserve.</div>'
-        : s.consult_only
-        ? '<div class="service-custom-note">Reserves your private consultation — final pricing follows.</div>'
+      s.hairpiece_rule === "knotless"
+        ? '<div class="service-custom-note">Studio hairpiece included — or R550 (bra) / R650 (bum) with your own hairpiece.</div>'
+        : s.hairpiece_rule === "cornrow_minus_100"
+        ? '<div class="service-custom-note">Studio hairpiece included — R100 off if you bring your own hairpiece.</div>'
+        : s.length_options
+        ? '<div class="service-custom-note">Choose your preferred length when you reserve.</div>'
         : "";
     card.innerHTML = `
       <div class="service-top">
         <h3>${s.name}</h3>
       </div>
-      <p style="color:var(--brown-soft); font-size:.92rem; margin:0;">${s.blurb}</p>
+      <p style="color:var(--muted); font-size:.9rem; margin:6px 0 0;">${s.blurb}</p>
       ${customNote}
       <div class="service-price">
-        <span class="amount">${s.consult_only ? fmtR(s.base_price) : "From " + fmtR(s.base_price)}</span>
-        ${s.consult_only ? '<span class="dep">reservation fee</span>' : '<span class="dep">deposit from ' + fmtR(s.base_price * s.deposit_rate) + "</span>"}
+        <span class="amount">From ${fmtR(s.base_price)}</span>
+        <span class="dep" style="font-weight:400; font-size:.82rem; color:var(--muted); margin-left:8px;">deposit from ${fmtR(s.base_price * s.deposit_rate)}</span>
       </div>
-      <a href="book.html?style=${s.id}" class="btn btn-ghost">Reserve this experience</a>
+      <a href="book.html?style=${s.id}" class="btn">Reserve this hairstyle</a>
     `;
     servicesGrid.appendChild(card);
   });
@@ -137,7 +196,7 @@ initServicesPage();
 
 /* ---------- 4. GALLERY / PORTFOLIO ---------- */
 const galleryGrid = document.getElementById("galleryGrid");
-const GALLERY_KEY = "rr_gallery_v1";
+const GALLERY_KEY = "hbn_gallery_v1";
 
 function getGallery() {
   try {
@@ -158,19 +217,20 @@ function renderGallery(filter = "all") {
 
   if (shown.length === 0) {
     galleryGrid.innerHTML = `
-      <div class="gallery-empty">
-        <strong>The portfolio is being prepared</strong>
-        Add photos of finished work using "Add photo to portfolio" above — each one is tagged and displayed here.
+      <div class="gallery-empty" style="border:1px dashed var(--blush-line); border-radius:18px; padding:32px 16px; text-align:center; background:var(--panel);">
+        <strong style="display:block; color:var(--maroon-dk); margin-bottom:6px;">The portfolio is being updated</strong>
+        Add photos of finished hairstyles using "+ Add photo to portfolio" above.
       </div>`;
     return;
   }
   shown.forEach((item) => {
     const el = document.createElement("div");
     el.className = "gallery-item";
+    el.style.cssText = "position:relative; border-radius:18px; overflow:hidden; margin-bottom:12px; border:1px solid var(--line);";
     el.innerHTML = `
-      <img src="${item.src}" alt="${item.label || "Work by Rooted & Radiant"}">
-      <span class="tag">${item.label || item.category}</span>
-      <button type="button" class="remove" aria-label="Remove photo">✕</button>
+      <img src="${item.src}" alt="${item.label || "Work by Hair by Ncesh"}">
+      <span class="tag" style="position:absolute; left:10px; bottom:10px; background:rgba(43,7,20,.85); color:#fff; font-size:.75rem; padding:5px 10px; border-radius:999px;">${item.label || item.category}</span>
+      <button type="button" class="remove" aria-label="Remove photo" style="position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%; background:rgba(43,7,20,.85); border:none; color:#fff; cursor:pointer;">✕</button>
     `;
     el.querySelector("img").addEventListener("click", () => openLightbox(item.src));
     el.querySelector(".remove").addEventListener("click", (ev) => {
@@ -188,7 +248,7 @@ if (galleryUpload) {
     const files = Array.from(e.target.files);
     if (!files.length) return;
     const category = (prompt("Tag this upload — type one of: braids, weaves, maintenance, bridal", "braids") || "braids").trim().toLowerCase();
-    const label = prompt("Optional short label for this photo (e.g. 'Signature Silk Press')", "") || "";
+    const label = prompt("Optional short label for this photo (e.g. 'Knotless Bum Length')", "") || "";
     let pending = files.length;
     files.forEach((file) => {
       const reader = new FileReader();
@@ -221,11 +281,11 @@ if (lightbox) {
   const lightboxImg = document.getElementById("lightboxImg");
   window.openLightbox = (src) => {
     lightboxImg.src = src;
-    lightbox.classList.add("open");
+    lightbox.style.display = "flex";
   };
-  document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+  document.getElementById("lightboxClose").addEventListener("click", () => (lightbox.style.display = "none"));
   lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) lightbox.classList.remove("open");
+    if (e.target === lightbox) lightbox.style.display = "none";
   });
 }
 function openLightbox(src) {
@@ -240,22 +300,19 @@ if (bookingForm) {
   let SERVICES = [];
   let booking = {
     style: null,
-    sizeIdx: null,
     lengthIdx: null,
     date: "",
     time: "",
     location: "",
     lat: null,
     lng: null,
-    hairpiece: "Londie London (standard)",
+    hairpiece: "Studio hairpiece (included)",
     notes: "",
   };
 
   const styleGrid = document.getElementById("styleGrid");
   const customizePanel = document.getElementById("customizePanel");
   const customizeTitle = document.getElementById("customizeTitle");
-  const sizeWrap = document.getElementById("sizeOptionsWrap");
-  const sizeRow = document.getElementById("sizeOptionsRow");
   const lengthWrap = document.getElementById("lengthOptionsWrap");
   const lengthRow = document.getElementById("lengthOptionsRow");
   const livePrice = document.getElementById("livePrice");
@@ -264,9 +321,13 @@ if (bookingForm) {
   function selectStyle(id) {
     booking.style = SERVICES.find((s) => s.id === id);
     if (!booking.style) return;
-    booking.sizeIdx = booking.style.size_options ? booking.style.size_options.length - 1 : null;
     booking.lengthIdx = booking.style.length_options ? 0 : null;
-    document.querySelectorAll(".style-option").forEach((o) => o.classList.toggle("selected", o.dataset.id === id));
+    document.querySelectorAll(".style-option").forEach((o) => {
+      const active = o.dataset.id === id;
+      o.classList.toggle("selected", active);
+      o.style.borderColor = active ? "var(--maroon)" : "var(--line)";
+      o.style.background = active ? "var(--blush)" : "var(--panel-alt)";
+    });
     renderCustomizePanel();
     renderDayNoteAndSlots();
   }
@@ -278,32 +339,17 @@ if (bookingForm) {
       return;
     }
     customizePanel.style.display = "block";
-    customizeTitle.textContent = `Refine your ${s.name.replace(/^The /, "")}`;
-
-    if (s.size_options) {
-      sizeWrap.style.display = "block";
-      sizeRow.innerHTML = "";
-      s.size_options.forEach((opt, idx) => {
-        const pill = document.createElement("div");
-        pill.className = "option-pill" + (idx === booking.sizeIdx ? " selected" : "");
-        pill.innerHTML = `${opt.label}<span class="op-price">${opt.add > 0 ? "+" + fmtR(opt.add) : "included"}</span>`;
-        pill.addEventListener("click", () => {
-          booking.sizeIdx = idx;
-          renderCustomizePanel();
-        });
-        sizeRow.appendChild(pill);
-      });
-    } else {
-      sizeWrap.style.display = "none";
-    }
+    customizeTitle.textContent = `Refine your ${s.name}`;
 
     if (s.length_options) {
       lengthWrap.style.display = "block";
       lengthRow.innerHTML = "";
       s.length_options.forEach((opt, idx) => {
         const pill = document.createElement("div");
-        pill.className = "option-pill" + (idx === booking.lengthIdx ? " selected" : "");
-        pill.innerHTML = `${opt.label}<span class="op-price">${opt.add > 0 ? "+" + fmtR(opt.add) : "included"}</span>`;
+        const isSelected = idx === booking.lengthIdx;
+        pill.className = "option-pill" + (isSelected ? " selected" : "");
+        pill.style.cssText = `border:1px solid ${isSelected ? "var(--maroon)" : "var(--line)"}; background:${isSelected ? "var(--maroon)" : "var(--panel-alt)"}; color:${isSelected ? "var(--on-dark)" : "var(--text)"}; padding:10px; border-radius:12px; cursor:pointer; font-size:.84rem; text-align:center; font-weight:600;`;
+        pill.innerHTML = `${opt.label}<span style="display:block; font-size:.74rem; opacity:.85; margin-top:2px;">${opt.add > 0 ? "+" + fmtR(opt.add) : "included"}</span>`;
         pill.addEventListener("click", () => {
           booking.lengthIdx = idx;
           renderCustomizePanel();
@@ -316,33 +362,52 @@ if (bookingForm) {
 
     const { total, deposit } = computeTotals();
     livePrice.textContent = fmtR(total);
-    liveDeposit.textContent = s.consult_only ? "paid in full to reserve" : `deposit due now: ${fmtR(deposit)}`;
+    liveDeposit.textContent = `deposit due now: ${fmtR(deposit)}`;
   }
 
   function computeTotals() {
     const s = booking.style;
     if (!s) return { total: 0, deposit: 0 };
+
+    const isOwnHairpiece = booking.hairpiece.toLowerCase().includes("own");
+    const chosenLength = s.length_options && booking.lengthIdx !== null ? s.length_options[booking.lengthIdx] : null;
+
     let total = s.base_price;
-    if (s.size_options && booking.sizeIdx !== null) total += s.size_options[booking.sizeIdx].add;
-    if (s.length_options && booking.lengthIdx !== null) total += s.length_options[booking.lengthIdx].add;
-    const deposit = s.consult_only ? total : Math.round((total * s.deposit_rate) / 10) * 10;
+    if (chosenLength) total += chosenLength.add;
+
+    // Hairpiece pricing rules for Ncesh
+    if (isOwnHairpiece) {
+      if (s.hairpiece_rule === "knotless" && chosenLength && chosenLength.own_price) {
+        total = chosenLength.own_price;
+      } else if (s.hairpiece_rule === "cornrow_minus_100") {
+        total = Math.max(0, total - 100);
+      }
+    }
+
+    const deposit = Math.round((total * (s.deposit_rate || 0.3)) / 10) * 10;
     return { total, deposit };
   }
 
   const stepLabels = { 1: "lbl1", 2: "lbl2", 3: "lbl3", 4: "lbl4" };
   function goToStep(n) {
-    document.querySelectorAll(".step-panel").forEach((p) => p.classList.toggle("active", +p.dataset.step === n));
+    document.querySelectorAll(".step-panel").forEach((p) => {
+      const show = +p.dataset.step === n;
+      p.classList.toggle("active", show);
+      p.style.display = show ? "block" : "none";
+    });
     [1, 2, 3, 4].forEach((i) => {
       document.getElementById("segFill" + i).style.width = i <= n ? "100%" : "0%";
-      document.getElementById(stepLabels[i]).classList.toggle("active", i === n);
+      const lbl = document.getElementById(stepLabels[i]);
+      lbl.classList.toggle("active", i === n);
+      lbl.style.color = i === n ? "var(--maroon)" : "var(--muted)";
     });
     if (n === 4) buildSummary();
-    document.querySelector(".booking-card").scrollIntoView({ behavior: "smooth", block: "center" });
+    document.querySelector(".booking-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   document.getElementById("toStep2").addEventListener("click", () => {
     if (!booking.style) {
-      alert("Please choose an experience first.");
+      alert("Please choose a hairstyle first.");
       return;
     }
     booking.notes = document.getElementById("styleNotes").value;
@@ -381,13 +446,11 @@ if (bookingForm) {
   async function renderDayNoteAndSlots() {
     timeGrid.innerHTML = "";
     if (!booking.style) {
-      dayNote.textContent = "Choose your experience first to see available days.";
-      dayNote.classList.remove("warn");
+      dayNote.textContent = "Choose your hairstyle first to see available days.";
       return;
     }
     if (!booking.date) {
       dayNote.textContent = `${booking.style.name} — choose a date to see available times.`;
-      dayNote.classList.remove("warn");
       return;
     }
 
@@ -395,12 +458,10 @@ if (bookingForm) {
     const isWeekend = day === 0 || day === 6;
 
     if (!isWeekend && !booking.style.weekday) {
-      dayNote.textContent = "This experience is reserved for weekends, so there's no need to rush. Please choose a Saturday or Sunday.";
-      dayNote.classList.add("warn");
+      dayNote.textContent = "This hairstyle is reserved for weekends so there's no need to rush. Please choose a Saturday or Sunday.";
       return;
     }
 
-    dayNote.classList.remove("warn");
     dayNote.textContent = "Checking live slot availability…";
 
     const baseSlots = isWeekend ? WEEKEND_SLOTS : WEEKDAY_SLOTS;
@@ -422,18 +483,27 @@ if (bookingForm) {
 
     dayNote.textContent = isWeekend
       ? "Weekend availability shown below (already booked or past times are blocked)."
-      : "Early-morning and evening availability shown below, suited to a working week.";
+      : "Early-morning and evening availability shown below.";
 
     baseSlots.forEach((t) => {
       const disabled = !availableSet.has(t) || bookedSet.has(t);
       const el = document.createElement("div");
       el.className = "time-slot" + (disabled ? " disabled" : "");
+      el.style.cssText = `border:1px solid var(--line); background:var(--panel-alt); color:var(--text); padding:10px 6px; border-radius:999px; font-size:.84rem; text-align:center; cursor:${disabled ? "not-allowed" : "pointer"}; opacity:${disabled ? "0.38" : "1"};`;
       el.textContent = t;
       if (!disabled) {
         el.addEventListener("click", () => {
           booking.time = t;
-          document.querySelectorAll(".time-slot").forEach((s) => s.classList.remove("selected"));
+          document.querySelectorAll(".time-slot").forEach((s) => {
+            s.classList.remove("selected");
+            s.style.background = "var(--panel-alt)";
+            s.style.color = "var(--text)";
+            s.style.borderColor = "var(--line)";
+          });
           el.classList.add("selected");
+          el.style.background = "var(--maroon)";
+          el.style.color = "var(--on-dark)";
+          el.style.borderColor = "var(--maroon)";
         });
       }
       timeGrid.appendChild(el);
@@ -443,8 +513,14 @@ if (bookingForm) {
   document.querySelectorAll('input[name="hairpiece"]').forEach((r) => {
     r.addEventListener("change", () => {
       booking.hairpiece = r.value;
-      document.getElementById("hpLondiePill").classList.toggle("selected", r.value.startsWith("Londie"));
-      document.getElementById("hpOwnPill").classList.toggle("selected", !r.value.startsWith("Londie"));
+      const isOwn = r.value.toLowerCase().includes("own");
+      const p1 = document.getElementById("hpLondiePill");
+      const p2 = document.getElementById("hpOwnPill");
+      p1.style.background = !isOwn ? "var(--blush)" : "var(--panel-alt)";
+      p1.style.borderColor = !isOwn ? "var(--blush-line)" : "var(--line)";
+      p2.style.background = isOwn ? "var(--blush)" : "var(--panel-alt)";
+      p2.style.borderColor = isOwn ? "var(--blush-line)" : "var(--line)";
+      renderCustomizePanel();
     });
   });
 
@@ -464,12 +540,12 @@ if (bookingForm) {
       return;
     }
     window.initAutocomplete = function () {
-      mapBox.innerHTML = '<div id="map-canvas"></div>';
+      mapBox.innerHTML = '<div id="map-canvas" style="width:100%;height:100%;"></div>';
       const map = new google.maps.Map(document.getElementById("map-canvas"), {
-        center: { lat: -25.7479, lng: 28.2293 },
+        center: { lat: -26.2041, lng: 28.0473 },
         zoom: 11,
         disableDefaultUI: true,
-        styles: [{ elementType: "geometry", stylers: [{ color: "#F4EFE4" }] }],
+        styles: [{ elementType: "geometry", stylers: [{ color: "#F9ECF0" }] }],
       });
       const marker = new google.maps.Marker({ map });
       const autocomplete = new google.maps.places.Autocomplete(locationInput, {
@@ -497,18 +573,17 @@ if (bookingForm) {
   function buildSummary() {
     const box = document.getElementById("summaryBox");
     const s = booking.style;
-    const { deposit } = computeTotals();
-    const parts = [];
-    if (s.size_options) parts.push(s.size_options[booking.sizeIdx].label);
-    if (s.length_options) parts.push(s.length_options[booking.lengthIdx].label);
+    const { total, deposit } = computeTotals();
+    const lenLabel = s && s.length_options ? s.length_options[booking.lengthIdx].label : null;
     box.innerHTML = `
-      <div class="summary-row"><span>Experience</span><span>${s ? s.name : "—"}</span></div>
-      ${parts.length ? `<div class="summary-row"><span>Preference</span><span>${parts.join(" · ")}</span></div>` : ""}
-      <div class="summary-row"><span>Date</span><span>${booking.date || "—"}</span></div>
-      <div class="summary-row"><span>Time</span><span>${booking.time || "—"}</span></div>
-      <div class="summary-row"><span>Location</span><span>${booking.location || "—"}</span></div>
-      <div class="summary-row"><span>Hairpiece</span><span>${booking.hairpiece}</span></div>
-      <div class="summary-row"><span>${s && s.consult_only ? "Reservation fee due now" : "Deposit due now"}</span><span>${fmtR(deposit)}</span></div>
+      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);"><span>HairStyle</span><strong>${s ? s.name : "—"}</strong></div>
+      ${lenLabel ? `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);"><span>Length</span><strong>${lenLabel}</strong></div>` : ""}
+      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);"><span>Date</span><strong>${booking.date || "—"}</strong></div>
+      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);"><span>Time</span><strong>${booking.time || "—"}</strong></div>
+      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);"><span>Location</span><strong>${booking.location || "—"}</strong></div>
+      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);"><span>Hairpiece</span><strong>${booking.hairpiece}</strong></div>
+      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);"><span>Total</span><strong>${fmtR(total)}</strong></div>
+      <div style="display:flex; justify-content:space-between; padding:8px 0 0; color:var(--maroon); font-weight:700;"><span>Deposit due now</span><span>${fmtR(deposit)}</span></div>
     `;
   }
 
@@ -517,7 +592,11 @@ if (bookingForm) {
 
   function showMsg(text, type) {
     formMsg.textContent = text;
-    formMsg.className = "form-msg show " + type;
+    formMsg.style.display = "block";
+    formMsg.style.padding = "10px 12px";
+    formMsg.style.borderRadius = "12px";
+    formMsg.style.background = type === "error" ? "#FDE8EE" : "var(--blush)";
+    formMsg.style.color = "var(--maroon)";
   }
 
   bookingForm.addEventListener("submit", async (e) => {
@@ -537,7 +616,6 @@ if (bookingForm) {
     }
 
     const s = booking.style;
-    const fullness = s.size_options ? s.size_options[booking.sizeIdx].label : null;
     const length = s.length_options ? s.length_options[booking.lengthIdx].label : null;
 
     payBtn.disabled = true;
@@ -549,7 +627,7 @@ if (bookingForm) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           service_id: s.id,
-          fullness,
+          fullness: null,
           length,
           date: booking.date,
           time: booking.time,
@@ -599,7 +677,7 @@ if (bookingForm) {
       email_address: savedBooking.client_email,
       m_payment_id: savedBooking.reference,
       amount: Number(savedBooking.deposit_amount).toFixed(2),
-      item_name: `${s.consult_only ? "Reservation fee" : "Deposit"} — ${s.name}`,
+      item_name: `Deposit — ${s.name}`,
       item_description: `Appointment on ${savedBooking.booking_date} at ${savedBooking.booking_time}, ${savedBooking.location}`,
       custom_str1: savedBooking.booking_date,
       custom_str2: savedBooking.booking_time,
@@ -626,7 +704,8 @@ if (bookingForm) {
       const opt = document.createElement("div");
       opt.className = "style-option";
       opt.dataset.id = s.id;
-      opt.innerHTML = `<div class="nm">${s.name}</div><div class="meta">${s.consult_only ? fmtR(s.base_price) + " reservation fee" : "From " + fmtR(s.base_price)}</div>`;
+      opt.style.cssText = "border:1px solid var(--line); border-radius:14px; padding:12px 14px; cursor:pointer; background:var(--panel-alt);";
+      opt.innerHTML = `<div style="font-weight:600; font-size:.94rem; color:var(--maroon-dk);">${s.name}</div><div style="font-size:.8rem; color:var(--maroon-md); font-weight:600; margin-top:2px;">From ${fmtR(s.base_price)}</div>`;
       opt.addEventListener("click", () => selectStyle(s.id));
       styleGrid.appendChild(opt);
     });

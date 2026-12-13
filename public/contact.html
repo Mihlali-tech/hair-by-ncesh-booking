@@ -3,80 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — Rooted &amp; Radiant</title>
-<meta name="description" content="Get in touch with Rooted & Radiant, a private mobile hair studio serving Pretoria and surrounds.">
+<title>Contact — Hair by Ncesh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">Rooted &amp; Radiant <small>Private Hair Studio</small></a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="gallery.html">Portfolio</a></li>
-      <li><a href="services.html">Experiences</a></li>
-      <li><a href="contact.html" class="current">Contact</a></li>
-      <li><a href="book.html" class="nav-cta">Reserve your visit</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-  </div>
-</nav>
-
-<header class="page-hero">
-  <div class="container">
-    <span class="eyebrow">Contact</span>
-    <h1>We'd love to hear from you.</h1>
-    <p>For reservations, please use the booking page — it's the fastest way to secure your preferred date. For anything else, reach us directly below.</p>
-  </div>
-</header>
-
-<section class="section">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-card">
-        <h4>Get in touch</h4>
-        <a href="mailto:studio@rootedandradiant.co.za">studio@rootedandradiant.co.za</a>
-        <a href="tel:+27000000000">+27 00 000 0000</a>
-        <p style="margin-top: 20px;">We typically respond within one business day.</p>
-      </div>
-      <div class="contact-card">
-        <h4>Service area &amp; appointments</h4>
-        <p>Based in Pretoria, with travel to surrounding areas by arrangement.</p>
-        <p>Appointments are available seven days a week, with a limited number of visits held each week to preserve the quality of every experience.</p>
-        <a href="book.html" class="btn btn-primary" style="margin-top:10px;">Reserve your visit</a>
+<main class="app-shell">
+  <header class="app-topbar">
+    <div class="app-brand-row">
+      <img src="logo-ncesh.jpg" alt="Hair by Ncesh logo" class="app-logo">
+      <div class="app-greeting">
+        <h1>Contact</h1>
+        <p>We'd love to hear from you</p>
       </div>
     </div>
-  </div>
-</section>
+    <span class="app-badge">JHB &amp; Gauteng</span>
+  </header>
 
-<footer id="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <h4>Rooted &amp; Radiant</h4>
-        <p>A private mobile hair studio for women who value their time as much as their hair. Serving Pretoria and surrounding areas, by appointment.</p>
+  <nav class="page-pills" aria-label="Sections">
+    <a href="index.html" class="page-pill">Home</a>
+    <a href="gallery.html" class="page-pill">Portfolio</a>
+    <a href="services.html" class="page-pill">HairStyles</a>
+    <a href="contact.html" class="page-pill active">Contact</a>
+  </nav>
+
+  <div class="app-list">
+    <a href="mailto:bookings@hairbyncesh.co.za" class="app-row">
+      <div class="app-row-left">
+        <div class="app-thumb">✉</div>
+        <div>
+          <div class="app-row-title">Email Studio</div>
+          <div class="app-row-sub">bookings@hairbyncesh.co.za</div>
+        </div>
       </div>
-      <div>
-        <h4>Contact</h4>
-        <a href="mailto:studio@rootedandradiant.co.za">studio@rootedandradiant.co.za</a>
-        <a href="tel:+27000000000">+27 00 000 0000</a>
-        <a href="contact.html">Studio enquiries</a>
+      <span class="app-chevron">›</span>
+    </a>
+
+    <a href="tel:+27000000000" class="app-row">
+      <div class="app-row-left">
+        <div class="app-thumb">☎</div>
+        <div>
+          <div class="app-row-title">Call / WhatsApp</div>
+          <div class="app-row-sub">+27 00 000 0000</div>
+        </div>
       </div>
-      <div>
-        <h4>Appointments</h4>
-        <p>By reservation, Monday through Sunday.<br>A limited number of visits are held each week.</p>
-        <p>Pretoria, with travel to surrounding areas.</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Rooted &amp; Radiant. All rights reserved.</span>
-      <span>Deposits secure your appointment and are non-refundable within 48 hours of your visit.</span>
-    </div>
+      <span class="app-chevron">›</span>
+    </a>
   </div>
-</footer>
+
+  <div class="showcase-card" style="padding: 16px;">
+    <h2 style="font-size: 1.05rem; margin-bottom: 6px;">Service Area &amp; Hours</h2>
+    <p style="margin: 0 0 8px; font-size: 0.85rem; color: var(--muted);">Mobile call-outs across Johannesburg, Pretoria &amp; surrounding Gauteng areas by appointment.</p>
+    <p style="margin: 0; font-size: 0.85rem; color: var(--muted);">Appointments run Monday through Sunday with limited weekly slots so every client gets unhurried 1:1 care.</p>
+  </div>
+
+  <a href="book.html" class="primary-pill-btn">Reserve Your Visit</a>
+
+  <footer class="app-footer">
+    <strong>Hair by Ncesh</strong>
+    <p>Private mobile hair appointments across Johannesburg &amp; Gauteng.</p>
+    <div class="app-footer-links">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Portfolio</a>
+      <a href="services.html">HairStyles</a>
+      <a href="book.html">Reserve Your Visit</a>
+    </div>
+  </footer>
+</main>
 
 <script src="config.js"></script>
 <script src="script.js"></script>
